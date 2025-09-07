@@ -26,7 +26,7 @@ const LoginPage = () => {
     setMessage("");
 
     try {
-      const res = await fetch("http://localhost:5000/user/login", {
+      const res = await fetch("http://simple-app-env.eba-eascfdjn.ap-south-1.elasticbeanstalk.com/user/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
