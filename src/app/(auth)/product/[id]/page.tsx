@@ -14,6 +14,7 @@ type ProductType = {
 };
 export default function Product() {
   const params = useParams();
+  const storedToken = localStorage.getItem("authToken");
   const id = params.id as string;
   const [data, setData] = useState<ProductType | null>(null);
   const [imageUrl, setImageUrl] = useState<string | null>("");
@@ -23,6 +24,7 @@ export default function Product() {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${storedToken}`,
         },
         cache: "no-store",
       });
@@ -47,6 +49,7 @@ export default function Product() {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
+            Authorization: `Bearer ${storedToken}`,
           },
           cache: "no-store",
         }

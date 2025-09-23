@@ -31,6 +31,7 @@ export default function HomePage() {
         setLoading(false);
         return;
       }
+      console.log("storedToken"+storedToken);
       try {
         const res = await fetch(
           "http://simple-app-env.eba-eascfdjn.ap-south-1.elasticbeanstalk.com/groceries/groceryItems",
@@ -38,7 +39,7 @@ export default function HomePage() {
             method: "GET",
             headers: {
               "Content-Type": "application/json",
-              Authorization: `Bearer ${storedToken}`,
+             Authorization: `Bearer ${storedToken}`,
             },
             cache: "no-store",
           }
@@ -50,7 +51,6 @@ export default function HomePage() {
 
         const result = await res.json();
         setData(result);
-        console.info("result",result);
       } catch (err: unknown) {
         if (err instanceof Error) {
           setError(err.message);

@@ -22,7 +22,7 @@ export default function GroceryList({ items }: Props) {
     router.push(`/product/${item.id}`);
    
   };
-
+console.log("items",items);
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
       {items.length > 0 ? (
